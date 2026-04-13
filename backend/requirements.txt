@@ -1,0 +1,33 @@
+# ccmin Backend 依赖
+# Python 3.11+
+# 由 ccmin conda 环境导出（2026-04-10）
+
+# LLM Provider
+openai>=1.0
+
+# Web Framework
+fastapi>=0.135.0
+uvicorn[standard]>=0.42.0
+
+# HTTP Client
+httpx>=0.28.0
+
+# Config & Data
+pyyaml>=6.0
+aiofiles>=25.0
+python-multipart>=0.0.20
+
+# Memory Compression (token counting)
+tiktoken>=0.12.0
+
+# Web Search
+duckduckgo-search>=8.0.0
+
+# Web Fetch (HTML parsing)
+lxml>=6.0
+
+# Testing
+pytest>=9.0.0
+
+# Pydantic (FastAPI dependency, pinned for compatibility)
+pydantic>=2.0.0

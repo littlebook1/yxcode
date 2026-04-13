@@ -1,0 +1,75 @@
+{
+  "name": "yxcode",
+  "displayName": "弈星Code",
+  "description": "极简 AI 编程助手（Python Vibe Coding），组内自用",
+  "version": "0.1.0",
+  "publisher": "yxzhang26",
+  "icon": "media/yxcode.png",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished", "onView:yxcode.chatView"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "yxcode.openPanel",
+        "title": "弈星Code: 打开对话面板"
+      },
+      {
+        "command": "yxcode.newSession",
+        "title": "弈星Code: 新建对话"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "yxcode",
+          "title": "弈星Code",
+          "icon": "media/yxcode_activitybar.png"
+        }
+      ]
+    },
+    "views": {
+      "yxcode": [
+        {
+          "id": "yxcode.chatView",
+          "name": "弈星Code",
+          "type": "webview"
+        }
+      ]
+    },
+
+    "configuration": {
+      "type": "object",
+      "title": "弈星Code",
+      "properties": {
+        "yxcode.port": {
+          "type": "number",
+          "default": 8000,
+          "description": "Backend 服务端口"
+        },
+        "yxcode.condaEnv": {
+          "type": "string",
+          "default": "ccmin",
+          "description": "Python conda 环境名（默认 ccmin）"
+        },
+        "yxcode.backendDir": {
+          "type": "string",
+          "default": "",
+          "description": "弈星Code 项目根目录（留空则使用工作区根目录）"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.60.0",
+    "@types/node": "^16.0.0",
+    "typescript": "^4.9.0",
+    "@vscode/vsce": "^2.0.0"
+  }
+}

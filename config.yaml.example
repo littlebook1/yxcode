@@ -1,0 +1,65 @@
+llm:
+  active_model: "deepseek_v32"
+
+  # 角色分配（基于基准测试结果，可按需调整）
+  roles:
+    chat: "deepseek_v32"      # 主对话 tool-call loop
+    memory: "qwen"            # Memory 压缩摘要
+    reasoning: "glm4"         # /reason skill（自带 reasoning_content）
+
+  providers:
+    glm4:
+      type: "glm"             # 对应 backend/providers/glm.py
+      name: "GLM-4"
+      model_id: "YOUR_GLM_MODEL_ID"
+      api_key: "YOUR_API_KEY_HERE"
+      base_url: "https://YOUR_LLM_API_BASE_URL/v2"
+      max_tokens: 8192
+      temperature: 0.1
+
+    deepseek_v32:
+      type: "deepseek"        # 对应 backend/providers/deepseek.py
+      name: "DeepSeek V3.2"
+      model_id: "YOUR_DEEPSEEK_MODEL_ID"
+      api_key: "YOUR_API_KEY_HERE"
+      base_url: "https://YOUR_LLM_API_BASE_URL/v1"
+      max_tokens: 131072
+      temperature: 0.1
+
+    deepseek_r1:
+      type: "deepseek"        # R1 模型，自动启用 prompt-engineering 降级
+      name: "DeepSeek R1"
+      model_id: "YOUR_DEEPSEEK_R1_MODEL_ID"
+      api_key: "YOUR_API_KEY_HERE"
+      base_url: "https://YOUR_LLM_API_BASE_URL/v1"
+      max_tokens: 65500
+      temperature: 0.1
+
+    qwen:
+      type: "qwen"            # 对应 backend/providers/qwen.py
+      name: "Qwen 80B"
+      model_id: "YOUR_QWEN_MODEL_ID"
+      api_key: "YOUR_API_KEY_HERE"
+      base_url: "https://YOUR_LLM_API_BASE_URL/v1"
+      max_tokens: 204800
+      temperature: 0.1
+
+    spark_x1:
+      type: "spark"           # 对应 backend/providers/spark.py
+      name: "Spark X1"
+      model_id: "YOUR_SPARK_MODEL_ID"
+      api_key: "YOUR_API_KEY_HERE"
+      base_url: "https://YOUR_LLM_API_BASE_URL/v2"
+      max_tokens: 131072
+      temperature: 0.5
+
+workspace:
+  allowed_paths: []
+
+memory:
+  compress_threshold: 0.6
+  keep_recent_turns: 10
+  summary_max_chars: 300
+
+audit:
+  enabled: true

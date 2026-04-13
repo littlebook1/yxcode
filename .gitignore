@@ -1,0 +1,49 @@
+# 敏感配置（含 API Key，不上传）
+config.yaml
+
+# 内部工具包（公司内部 LLM 接入，不对外）
+toolkit/
+
+# 内部文档
+CLAUDE.md
+PROJECT_SNAPSHOT.md
+TEST_RESULTS.md
+docs/
+截图/
+
+# Claude 设置
+.claude/
+
+# VSCode 本地设置
+.vscode/
+
+# VSCode Extension 编译产物
+vscode-extension/out/
+vscode-extension/*.vsix
+vscode-extension/package-lock.json
+vscode-extension/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 日志
+logs/
+audit.log
+*.log
+
+# 运行时
+*.pid
+.DS_Store
